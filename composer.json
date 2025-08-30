@@ -12,6 +12,7 @@
         "illuminate/filesystem": "*",
         "laravel/fortify": "*",
         "laravel/framework": "^12.0",
+        "laravel/socialite": "^5.23",
         "laravel/tinker": "^2.10.1",
         "livewire/livewire": "^3.6"
     },
