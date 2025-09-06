@@ -43,17 +43,24 @@
                         @enderror
                     </div>
 
-                    <div class="d-grid">
+                    <div class="d-grid mb-2">
                         <button type="submit" class="btn btn-primary">{{ __('Login') }}</button>
                     </div>
-
-                    <div class="mt-3 text-center">
-                        <p class="mt-2">
-                            {{ __("Seidauk iha account?") }}
-                            <a href="{{ route('register') }}">{{ __('Registu') }}</a>
-                        </p>
-                    </div>
                 </form>
+
+                <div class="d-grid mb-3">
+                    <!-- Tombol Login Google -->
+                    <a href="{{ route('google.redirect') }}" class="btn btn-danger">
+                        {{ __('Login dengan Google') }}
+                    </a>
+                </div>
+
+                <div class="mt-3 text-center">
+                    <p class="mt-2">
+                        {{ __("Seidauk iha account?") }}
+                        <a href="{{ route('register') }}">{{ __('Registu') }}</a>
+                    </p>
+                </div>
             </div>
         </div>
     </div>

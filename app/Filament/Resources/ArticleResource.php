@@ -15,6 +15,7 @@ use Filament\Resources\Resource;
 use App\Filament\Resources\ArticleResource\Pages;
 use Filament\Forms\FormsComponent;
 use Filament\Tables\Columns\ImageColumn;
+use Filament\Tables\Columns\IconColumn;
 
 class ArticleResource extends Resource
 {
@@ -41,11 +42,7 @@ class ArticleResource extends Resource
 
             Forms\Components\Select::make('category_id')
                 ->label('Kategoria')
-                ->options(function () {
-                    return Category::all()->mapWithKeys(function ($cat) {
-                        return [$cat->id => "{$cat->code} - {$cat->name}"];
-                    });
-                })
+                ->options(Category::all()->pluck('name', 'id'))
                 ->searchable()
                 ->required(),
 
@@ -53,11 +50,9 @@ class ArticleResource extends Resource
                 ->label('Konteudu')
                 ->required()
                 ->toolbarButtons([
-                    'attachFiles', 'bold', 'bulletList', 'h2', 'h3',
-                    'italic', 'link', 'orderedList', 'redo',
-                    'strike', 'underline', 'undo', 'html',
+                    'attachFiles', 'blockquote', 'bold', 'bulletList', 'codeBlock',
+                    'h2', 'h3', 'italic', 'link', 'orderedList', 'redo', 'strike', 'underline', 'undo',
                 ]),
-
             
             Forms\Components\FileUpload::make('image_url')
                     ->label('Upload Imajen')
@@ -67,7 +62,9 @@ class ArticleResource extends Resource
                     ->nullable()
                     ->imageResizeMode('cover')
                     ->imageCropAspectRatio('16:9')
-                    ->imageResizeTargetWidth('800'),
+                    ->imageResizeTargetWidth('800')
+                    ->image()
+                    ->imageEditor(),
 
             Forms\Components\Select::make('status')
                     ->label('Status')
@@ -77,12 +74,11 @@ class ArticleResource extends Resource
                         'archived' => 'Archived',
                     ])
                     ->default('draft')
-                    ->required(),
+                    ->required(),            
 
-            Forms\Components\DateTimePicker::make('published_at')
+            Forms\Components\DatePicker::make('published_at')
                 ->label('Data Publika')
                 ->nullable(),
-
         ]);
     }
 
@@ -119,7 +115,7 @@ class ArticleResource extends Resource
                     ->getStateUsing(fn ($record) => $record->image_url ? asset('storage/' . $record->image_url) : null)
                     ->extraAttributes(['style' => 'border-radius:8px; object-fit: cover;']),
 
-                    Tables\Columns\TextColumn::make('status')
+                Tables\Columns\TextColumn::make('status')
                         ->label('Status')
                         ->colors([
                             'secondary' => 'draft',
@@ -128,7 +124,7 @@ class ArticleResource extends Resource
                         ])
                         ->sortable()
                         ->searchable(),
-
+                    
                 Tables\Columns\TextColumn::make('published_at')
                     ->label('Data Publika')
                     ->dateTime('d-M-Y')
@@ -145,9 +141,7 @@ class ArticleResource extends Resource
             ->filters([
                 Tables\Filters\SelectFilter::make('category_id')
                     ->label('Kategoria')
-                    ->options(fn () =>
-                        Category::all()->mapWithKeys(fn ($cat) =>
-                            [$cat->id => "{$cat->code} - {$cat->name}"])),
+                    ->options(Category::all()->pluck('name', 'id'))
             ])
             ->actions([
                 Tables\Actions\EditAction::make(),

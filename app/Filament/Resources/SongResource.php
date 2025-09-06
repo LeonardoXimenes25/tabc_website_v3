@@ -52,9 +52,7 @@ class SongResource extends Resource
 
                 Select::make('artists')
                     ->label('Artista')
-                    ->multiple()
-                    ->relationship('artists', 'name')
-                    ->preload()
+                    ->options(Artist::all()->pluck('name', 'id'))
                     ->searchable()
                     ->required(),
                     
@@ -67,12 +65,9 @@ class SongResource extends Resource
                         'strike', 'underline', 'undo', 'html',
                     ]),
 
-                
                 Select::make('categorysong_id')
                     ->label('Kategoria')
-                    ->options(function () {
-                        return CategorySong::all()->mapWithKeys(fn ($cat) => [$cat->id => "{$cat->code} - {$cat->name}"]);
-                    })
+                    ->options(CategorySong::all()->pluck('name', 'id'))
                     ->searchable()
                     ->required(),
 

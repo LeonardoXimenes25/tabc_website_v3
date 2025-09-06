@@ -25,8 +25,10 @@
             <div class="row">
                 @foreach ($chunk as $song)
                     <div class="col-md-3 mb-4">
-                        <div class="card h-100 border-0 shadow-sm transition-card">
+                        <div class="card h-100 border-0 shadow rounded transition-card">
+
                             <img src="{{ asset('storage/'. $song->image_cover) }}" alt="{{ $song->title }}" style="width: 100%; height: 150px; object-fit: cover;">
+
                             <div class="card-body">
                                 <a href="{{ route('songs.show', $song->slug) }}" class="text-decoration-none text-dark"
                                     style="font-size: 1rem">
@@ -38,12 +40,12 @@
                                     style="font-size: 0.7rem">
                                     <span class="me-2"><i data-feather="user"></i>
                                         @php
-                                            $artist = $song->artist; // pastikan relasi song->artist
+                                            $artist = $song->artist;
                                         @endphp
 
                                         @if ($artist && !empty($artist->slug))
                                             <a href="{{ route('songs.byArtist', ['artistSlug' => $artist->slug]) }}"
-                                               class="text-decoration-none text-muted fw-semibold">
+                                                class="text-decoration-none text-muted fw-semibold">
                                                 {{ $artist->name }}
                                             </a>
                                         @else
@@ -54,6 +56,7 @@
                                     @php
                                         $badgeColor = $song->categorysong?->getCategoryColor() ?? 'bg-secondary';
                                     @endphp
+
                                     <span class="me-2">
                                         @if ($song->categorysong)
                                             <a href="{{ route('categories-songs.show', $song->categorysong->slug) }}" class="text-decoration-none">

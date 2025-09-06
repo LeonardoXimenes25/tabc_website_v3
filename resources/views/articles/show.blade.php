@@ -16,7 +16,7 @@
                         </a>
                     </li>
                     <li class="breadcrumb-item active" aria-current="page">
-                      <a href="{{ route('articles.index') }}">Artigu Espiritual</a>
+                        <a href="{{ route('articles.index') }}">Artigu Espiritual</a>
                     </li>
                     <li class="breadcrumb-item active" aria-current="page">
                         {{ Str::limit($post->title, 30) }}
@@ -37,9 +37,9 @@
         <div class="col-lg-8">
             <article class="card shadow-sm mb-4 border-0">
                 <img src="{{ asset('storage/' . $post->image_url) }}"
-                     class="card-img-top img-fluid rounded-top"
-                     alt="{{ $post->title }}"
-                     style="height: 400px; object-fit: cover;">
+                    class="card-img-top img-fluid rounded-top"
+                    alt="{{ $post->title }}"
+                    style="height: 400px; object-fit: cover;">
 
                 <div class="card-body p-4">
                     <div class="d-flex justify-content-between align-items-center mb-3">

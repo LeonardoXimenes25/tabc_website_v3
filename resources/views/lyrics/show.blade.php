@@ -63,30 +63,30 @@
 
                 {{-- YouTube Embed --}}
                 @php
-    $videoId = null;
-    $url = $song->youtube_embed ?? '';
+                    $videoId = null;
+                    $url = $song->youtube_embed ?? '';
 
-    if ($url) {
-        // Ambil ID video dari semua format YouTube
-        preg_match('/(?:youtube\.com\/watch\?v=|youtu\.be\/)([a-zA-Z0-9_-]{11})/', $url, $matches);
-        $videoId = $matches[1] ?? null;
-    }
-@endphp
+                    if ($url) {
+                        // Ambil ID video dari semua format YouTube
+                        preg_match('/(?:youtube\.com\/watch\?v=|youtu\.be\/)([a-zA-Z0-9_-]{11})/', $url, $matches);
+                        $videoId = $matches[1] ?? null;
+                    }
+                @endphp
 
-@if (!empty($videoId))
-    <div class="mt-4 d-flex justify-content-center">
-        <div class="ratio ratio-16x9" style="max-width: 100%; width: 100%; height: auto;">
-            <iframe 
-                src="https://www.youtube.com/embed/{{ $videoId }}" 
-                frameborder="0" 
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                allowfullscreen>
-            </iframe>
-        </div>
-    </div>
-@endif
-                {{-- End YouTube Embed --}}
-            </div>
+                @if (!empty($videoId))
+                    <div class="mt-4 d-flex justify-content-center">
+                        <div class="ratio ratio-16x9" style="max-width: 100%; width: 100%; height: auto;">
+                            <iframe 
+                                src="https://www.youtube.com/embed/{{ $videoId }}" 
+                                frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                    </div>
+                @endif
+                    {{-- End YouTube Embed --}}
+                </div>
         </div>
         {{-- End Column 1 --}}
 
@@ -95,7 +95,7 @@
             <article class="lyrics-content">
                 <h1 class="display-6 mb-4 fw-bold">{{ $song->title }}</h1>
                 <div class="lyrics-body">
-                    {!! $song->body !!}
+                    {!! ($song->body) !!}
                 </div>
             </article>
 

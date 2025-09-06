@@ -12,6 +12,7 @@ use App\Http\Controllers\GalleryController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\CalendarController;
 use App\Http\Controllers\ScheduleController;
+use App\Http\Controllers\Auth\GoogleController;
 use App\Http\Controllers\SongCommentController;
 use App\Http\Controllers\CategorySongController;
 use App\Http\Controllers\UserDashboardController;
@@ -40,6 +41,7 @@ Route::get('/articles/{slug}', [ArticleController::class, 'show'])->name('articl
 Route::get('/authors/{username}/posts', function($username) {
     return view('articles.posts', ['authorUsername' => $username]);
 })->name('authors.posts');
+
 Route::get('/category/{slug}', function($slug){
     return view('articles.posts', ['categorySlug' => $slug]);
 })->name('categories.show');
@@ -60,7 +62,6 @@ Route::get('categories-songs/{slug}', [SongsController::class, 'postsByCategory'
 Route::post('/songs/{song:slug}/comments', [SongCommentController::class, 'store'])->name('songs.comments.store');
 Route::post('/songs/{song:slug}/comments/{comment}/reply', [SongCommentController::class, 'reply'])->name('songs.comments.reply');
 
-
 // schedule route start
 Route::get('/schedules', [ScheduleController::class, 'index'])->name('schedules.index');
 Route::get('/schedules/{type}/{id}', [ScheduleController::class, 'show'])->name('schedules.show');
@@ -78,11 +79,14 @@ Route::get('/konaba-ami', function () {
 
 
 // auth route start
-Route::get('/register', [AuthController::class, 'showRegistrationForm'])->name('register');
-Route::post('/register', [AuthController::class, 'register'])->name('register.store');
+// Route::get('/register', [AuthController::class, 'showRegistrationForm'])->name('register');
+// Route::post('/register', [AuthController::class, 'register'])->name('register.store');
 Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
 Route::post('/login', [AuthController::class, 'login'])->name('login.authenticate');
-Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+// Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+Route::get('auth/google', [GoogleController::class, 'redirect'])->name('google.redirect');
+Route::get('auth/google/callback', [GoogleController::class, 'callback'])->name('google.callback');
 // auth route end
 
 // laporan keuangan

@@ -38,19 +38,19 @@ class GalleryResource extends Resource
         return $form
             ->schema([
                 TextInput::make('title')
-                    ->label('Naran Aktividae')
-                    ->required()
-                    ->maxLength(255),
+                    ->label('Naran Aktividade')
+                    ->maxLength(255)
+                    ->required(),
 
                 DatePicker::make('event_date')
                     ->label('Data Aktividade')
                     ->required(),
 
                 FileUpload::make('image')
+                    ->label('Upload Imajen')
                     ->directory('gallery')
                     ->image()
                     ->disk('public')
-                    ->label('Upload Imajen')
                     ->required(),
             ]);
     }
@@ -59,9 +59,24 @@ class GalleryResource extends Resource
     {
         return $table
             ->columns([
-                TextColumn::make('title')->sortable()->searchable()->label('Naran Aktividade'),
-                TextColumn::make('event_date')->label('Data Aktidade')->date('d/m/y')->sortable()->searchable(),
+                TextColumn::make('id')
+                    ->sortable()
+                    ->searchable()
+                    ->label('Nu'),
+
+                TextColumn::make('title')
+                    ->sortable()
+                    ->searchable()
+                    ->label('Naran Aktividade'),
+
                 TextColumn::make('image')->label('Imajen'),
+
+                TextColumn::make('event_date')
+                    ->label('Data Aktidade')
+                    ->date('d/m/y')
+                    ->sortable()
+                    ->searchable(),
+                
             ])
             ->filters([
                 //
